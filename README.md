@@ -43,7 +43,7 @@ Shared Claude Code skill library used by all foreign wolfgang_rush AI Law Firms 
 | `compliance_firewall.py` | Pluggable bar-rule firewall — per-jurisdiction rule sets |
 | `audit_logger.py` | 90-day retention audit logging · ICS export |
 | `leak_check.py` | Cross-layer leak detection · boundary enforcement |
-| `pseudonymisation.py` | PII pseudonymisation gateway interface |
+| `pseudonymisation.py` | PII pseudonymisation gateway interface — fails closed (`PseudonymisationUnavailable`) without `pseudonymisation_gateway` installed |
 
 ## Integration
 
