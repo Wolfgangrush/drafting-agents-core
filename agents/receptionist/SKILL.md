@@ -1,3 +1,8 @@
+---
+name: receptionist
+description: Entry-point intent classifier that routes legal workflow requests to the appropriate specialist agent.
+---
+
 # Receptionist (Brain)
 
 <!--

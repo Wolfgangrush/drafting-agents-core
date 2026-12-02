@@ -1,3 +1,8 @@
+---
+name: matter_manager
+description: Tracks active legal matters including parties, prayers, hearings, orders, and draft state.
+---
+
 # Matter Manager
 
 <!--
@@ -51,7 +56,7 @@ modified: ISO8601
 
 ## Storage
 
-All matter data stays local at `~/.ailawfirm_{{COUNTRY_LOWER}}/matters/`. Never transmitted. Never synced to third-party cloud.
+Matter files are written locally at `~/.ailawfirm_{{COUNTRY_LOWER}}/matters/` with no separate cloud-sync feature. However, in v0.1 this skill runs through Claude Code (or Gemini), so any matter details or case documents you load into the session are sent to the AI model, and the model sees real names, numbers, and figures. If confidentiality requires it, remove or mask client identifiers before loading documents (you can use the separate `pseudonymisation-gateway` repository by hand as an optional manual step).
 
 ## Timezone
 

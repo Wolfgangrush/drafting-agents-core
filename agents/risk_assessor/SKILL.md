@@ -1,3 +1,8 @@
+---
+name: risk_assessor
+description: Classifies AI-use sessions across a 3x3 application, use, and technology risk matrix.
+---
+
 # Risk Assessor
 
 <!--
@@ -30,9 +35,13 @@ The risk rubric is pluggable via `{{JURISDICTION_RISK_RUBRIC}}`. The default mat
 - **Tier c — Agentic cloud AI**: Cloud-based AI with autonomous capabilities
 
 ### Risk Classification
-- **LOW (green)**: A1-2 + B1-2 + a-b combinations
-- **MEDIUM (amber)**: Any C or 3 or c in isolation
-- **HIGH (red)**: C3c (court+vulnerable + agentic + cloud AI) — requires documented justification
+Every combination in the 27-cell matrix `(A/B/C) × (1/2/3) × (a/b/c)` maps deterministically as follows:
+
+- **LOW (green)** *(8 combinations — zero elevated tiers)*: `{A, B} × {1, 2} × {a, b}` (`A-1-a`, `A-1-b`, `A-2-a`, `A-2-b`, `B-1-a`, `B-1-b`, `B-2-a`, `B-2-b`).
+- **MEDIUM (amber)** *(14 combinations)*:
+  - **Single elevated tier** *(12 combinations)*: exactly one of `C`, `3`, or `c` in isolation (`C-{1,2}-{a,b}`, `{A,B}-3-{a,b}`, `{A,B}-{1,2}-c`).
+  - **Two-factor non-`C` elevated tier** *(2 combinations)*: `A-3-c` and `B-3-c` (including standard v0.1 general client drafting with agentic cloud AI) — mandatory human-in-the-loop verification before use.
+- **HIGH (red)** *(5 combinations — `C` combined with `3` and/or `c`)*: `C-3-a`, `C-3-b`, `C-1-c`, `C-2-c`, and `C-3-c` — requires documented justification and explicit practitioner sign-off.
 
 ## Operations
 
@@ -52,4 +61,4 @@ Logged: YES <timestamp>
 
 ## Storage
 
-Risk classification logs at `~/.ailawfirm_{{COUNTRY_LOWER}}/audit_logs/risk_assessor/`. Never transmitted.
+Risk classification logs are written locally at `~/.ailawfirm_{{COUNTRY_LOWER}}/audit_logs/risk_assessor/`. In v0.1, prompts and matter context loaded into Claude Code (or Gemini) are sent to the AI model, which sees real names, numbers, and figures; remove or mask client identifiers beforehand if confidentiality requires it (e.g., manually via `pseudonymisation-gateway`).

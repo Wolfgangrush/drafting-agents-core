@@ -1,3 +1,8 @@
+---
+name: calendar_sync
+description: Generates local ICS calendar files with code-aliased summaries for hearings and deadlines.
+---
+
 # Calendar Sync
 
 <!--
@@ -7,7 +12,7 @@
   No other jurisdiction-specific tokens in this skill.
 -->
 
-ICS feed sync to iPhone Calendar / Google Calendar / Outlook — no third-party API, no data processor. Code-aliased summary line (lock-screen safe). Full matter detail in event body.
+Generates local `.ics` calendar files for iPhone Calendar / Google Calendar / Outlook without calling a third-party calendar OAuth API. Code-aliased summary line (lock-screen safe). Omit client identifiers from `DESCRIPTION` unless the `.ics` file stays strictly local.
 
 ## ICS Feed Generation
 
@@ -21,7 +26,7 @@ BEGIN:VEVENT
 DTSTART:20260609T090000Z
 DTEND:20260609T100000Z
 SUMMARY:<alias code> — <court abbreviation>
-DESCRIPTION:<full matter detail — not visible on lock screen>
+DESCRIPTION:<non-identifying procedural note or alias reference — omit client PII if synced to cloud calendars>
 LOCATION:<court name>
 END:VEVENT
 END:VCALENDAR
@@ -31,27 +36,26 @@ END:VCALENDAR
 
 Lock-screen event summaries use code aliases — no client names leak to phone notifications:
 - Summary line format: `<matter_alias> — <court_abbreviation> — <hearing_type>`
-- Full client + matter details in event body (visible on tap/click, not on lock screen)
+- Event body (`DESCRIPTION`) excludes full client names and sensitive identifiers unless the `.ics` file is kept strictly local and never imported into or subscribed from a cloud calendar service
 
 ## Operations
 
 - **add_hearing**: Add a hearing event → generates/updates the ICS feed
 - **add_deadline**: Add a filing deadline → generates ICS event with reminder
 - **sync**: Regenerate the ICS file from all active matters' hearings and deadlines
-- **subscribe**: Print the ICS feed path for manual subscription in iPhone/Google/Outlook
+- **subscribe**: Print the local `.ics` file path for manual import (or hosted feed setup if subscribing in Google/Outlook/iPhone)
 - **list_upcoming**: Return all events in the next N days
 
 ## Timezone
 
 All events rendered in `{{JURISDICTION_TIMEZONE}}`. DST transitions handled per the IANA timezone database.
 
-## No Third-Party API
+## External Calendar & Cloud AI Data Flow
 
-- No Google Calendar API — Google never sees your calendar data
-- No Outlook API — Microsoft never sees your calendar data
-- No iCloud API — Apple never sees your calendar data
-- ICS is a local file — you subscribe to it; the file stays on your machine
+- This skill writes a local `.ics` file without calling Google Calendar, Outlook, or iCloud APIs directly.
+- **However**, if you import or subscribe to an `.ics` file/feed in Google Calendar, Outlook, or iCloud Calendar, that calendar provider receives and processes the event contents (and Google Calendar cannot subscribe to a local filesystem path directly). Keep client names and sensitive details out of `DESCRIPTION` when syncing with external calendar providers.
+- In v0.1, this skill also runs through Claude Code (or Gemini), so any matter details or prompts loaded into the session are sent to the AI model with real names, numbers, and figures unless removed or masked beforehand (e.g., manually via `pseudonymisation-gateway`).
 
 ## Storage
 
-ICS files at `~/.ailawfirm_{{COUNTRY_LOWER}}/calendars/`. Local only. Never transmitted. Never synced to third-party cloud.
+`.ics` files are written locally at `~/.ailawfirm_{{COUNTRY_LOWER}}/calendars/`. Any events you export, import, or subscribe to in an external calendar service will be transmitted to that service.

@@ -1,3 +1,8 @@
+---
+name: audit_clerk
+description: Records local AI audit logs with configurable retention, purge, and ICS/CSV/JSON export.
+---
+
 # Audit Clerk
 
 <!--
@@ -7,7 +12,7 @@
   No other jurisdiction-specific tokens in this skill.
 -->
 
-Always-on AI audit log — prompt + output + timestamp + user-confirmed flag. 90-day default retention with enforced deletion policy. Stored locally at `~/.ailawfirm_{{COUNTRY_LOWER}}/audit_logs/`, never transmitted.
+Always-on AI audit log — prompt + output + timestamp + user-confirmed flag. 90-day default retention with enforced deletion policy. Stored locally at `~/.ailawfirm_{{COUNTRY_LOWER}}/audit_logs/`.
 
 ## Audit Record Schema
 
@@ -42,11 +47,11 @@ Every AI interaction is logged as:
 - **Default**: 90 days from timestamp
 - **Enforcement**: Purge job runs on session start — deletes records where `timestamp < (now - 90 days)`
 - **Override**: Configurable via `audit.retention_days` in config.toml (must be >= 30)
-- **Deletion**: Secure delete (overwrite before unlink)
+- **Deletion**: Best-effort overwrite before unlink (note: copy-on-write and SSD/flash filesystems may retain prior blocks)
 
 ## Storage
 
-All audit logs at `~/.ailawfirm_{{COUNTRY_LOWER}}/audit_logs/`. Local SQLite. Never transmitted. Never synced to cloud.
+All audit logs are written locally at `~/.ailawfirm_{{COUNTRY_LOWER}}/audit_logs/` as daily JSONL files and a local SQLite index (`audit.db`), with no separate cloud-sync feature. However, in v0.1 this skill runs through Claude Code (or Gemini), so any case documents, prompts, or summaries loaded into the session are sent to the AI model, which sees real names, numbers, and figures. Remove or mask client identifiers before loading documents if confidentiality requires it (the separate `pseudonymisation-gateway` repository can be used by hand as an optional manual step).
 
 ## Compliance
 

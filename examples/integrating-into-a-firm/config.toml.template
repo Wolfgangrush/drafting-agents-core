@@ -1,0 +1,34 @@
+# Configuration template for a firm integrating drafting-agents-core.
+# Copy to ~/.ailawfirm_<country>/config.toml and fill in your jurisdiction values.
+
+[jurisdiction]
+country = "YourCountry"
+regulator = "Your Regulator (e.g. SRA / BSB)"
+citation_format = "Your citation format"
+citation_rule = "Your applicable citation-accuracy conduct rule"
+court_hierarchy = "../your-country/_court_hierarchy.json"
+bar_rules = "../your-country/_bar_rules.json"
+timezone = "Your/Timezone"
+ai_caselaw = "../your-country/_ai_caselaw.md"
+risk_rubric = "../your-country/_risk_rubric.yaml"
+transparency_rule = "Your applicable AI disclosure rule"
+direct_access_rules = "Your direct-access / public-access scheme label"
+direct_access_rules_path = "../your-country/_direct_access_rules.md"
+
+[paths]
+statute_corpus = "../your-country/_statute_corpus/"
+drafting_corpus = "../your-country/_drafting_data/"
+audit_log_dir = "~/.ailawfirm_yourcountry/audit_logs/"
+matter_root = "~/.ailawfirm_yourcountry/matters/"
+
+[audit]
+# Must be >= 30 days
+retention_days = 90
+
+[llm]
+provider = "claude"
+
+[leak_check]
+# Optional firm-specific terms or regex rules:
+# forbidden_terms = ["InternalCodeName"]
+# extra_patterns = [["CLIENT_MATTER_PREFIX", "\\bMAT-INTERNAL-\\d+\\b"]]

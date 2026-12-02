@@ -19,7 +19,7 @@ Visit the live site: [wolfgangrush.github.io](https://wolfgangrush.github.io)
 
 **v0.1.0 · Claude Code native · MIT licensed · 2026**
 
-Shared Claude Code skill library used by all foreign wolfgang_rush AI Law Firms (UK · EU · Singapore · Australia · Dubai-DIFC · USA). Each firm imports these agents via local clone + `config.toml`. India AI Law Firm uses its own wolfgang_rush plugin architecture and is out of scope for this repo.
+Shared Claude Code skill library used by all foreign wolfgang_rush AI Law Firms (UK · EU · Singapore · Australia · Dubai-DIFC · USA). Each firm imports these agents via local clone + `config.toml`. India AI Law Firm uses its own wolfgang_rush plugin architecture and is out of scope for the skill corpus; note, however, that in v0.1 `agents/transparency_gate/declaration_emitter.py` currently ships `IN-SC-Reg43-2026` (India Supreme Court) as its only implemented declaration config, while declaration templates/configs for the six foreign jurisdictions are planned for v0.2.
 
 ## What's inside
 
@@ -32,18 +32,25 @@ Shared Claude Code skill library used by all foreign wolfgang_rush AI Law Firms 
 | 5 | Drafting Assistant | Connects to wolfgang_rush drafting plugins (separate, MIT, optional) |
 | 6 | Compliance Officer | Bar-rule firewall · advertising/solicitation risk · data-protection flags |
 | 7 | Risk Assessor | 3×3 risk matrix — auto-classifies every session by application, use, technology |
-| 8 | Audit Clerk | Always-on AI audit log · 90-day retention · ICS export · never transmitted |
+| 8 | Audit Clerk | Always-on AI audit log · >=30-day retention (90 default) · ICS/CSV/JSON export · local JSONL/SQLite storage |
 | 9 | Transparency Gate | Client-disclosure gate · human-in-the-loop · no bulk-execute, no auto-emit |
 | 10 | Direct Access Detector | Public-access / direct-access scheme safeguards |
+| 11 | Calendar Sync | Local ICS calendar file generation · lock-screen safe aliases · timezone handling |
 
 ## Shared utilities
 
 | Utility | Purpose |
 |---|---|
-| `compliance_firewall.py` | Pluggable bar-rule firewall — per-jurisdiction rule sets |
-| `audit_logger.py` | 90-day retention audit logging · ICS export |
-| `leak_check.py` | Cross-layer leak detection · boundary enforcement |
-| `pseudonymisation.py` | PII pseudonymisation gateway interface — fails closed (`PseudonymisationUnavailable`) without `pseudonymisation_gateway` installed |
+| `compliance_firewall.py` | Pluggable bar-rule firewall — loads rules from `config.toml` and `bar_rules` |
+| `audit_logger.py` | Configurable retention (>=30 days) audit logging · ICS/CSV/JSON export |
+| `leak_check.py` | Cross-layer leak detection · configurable firm boundary patterns |
+| `pseudonymisation.py` | Optional Python interface to `pseudonymisation_gateway` (not auto-invoked by v0.1 skills; fails closed with `PseudonymisationUnavailable` if called without `pseudonymisation_gateway`) |
+
+## Privacy & Data Flow (v0.1)
+
+- **Cloud AI execution**: Case documents and prompts you load in Claude Code (or Gemini) are sent to the AI model you use, and the model sees real names, numbers, and figures.
+- **No automatic pseudonymisation**: v0.1 skills do not automatically call `pseudonymisation.py` or a gateway before cloud LLM calls, and `[Placeholder]` labels (such as in `case-facts.md` workflows) are a drafting aid, **not** a privacy control.
+- **Manual redaction option**: If confidentiality requires it, remove or mask client identifiers before loading documents. You can use the separate [pseudonymisation-gateway](https://github.com/Wolfgangrush/pseudonymisation-gateway) repository by hand for that as an optional manual step.
 
 ## Integration
 

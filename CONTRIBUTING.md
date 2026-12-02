@@ -2,10 +2,10 @@
 
 ## How to extend agents
 
-1. Each agent lives in `agents/<agent_name>/SKILL.md` — the canonical Claude Code skill body
+1. Each agent lives in `agents/<agent_name>/SKILL.md` — the canonical Claude Code skill template with YAML frontmatter (`name`, `description`)
 2. Jurisdiction-specific tokens use `{{JURISDICTION_*}}` placeholders
-3. A firm's `config.toml` provides the substitution values
-4. To add a new agent: create the folder, write the SKILL.md, add a smoke test in `tests/`
+3. A firm's `config.toml` provides the substitution values; `setup.sh` runs `python -m jurisdiction_loader <country> .claude/skills` (or calls `install_skills()`) to write resolved `.claude/skills/<agent_name>/SKILL.md` files before starting Claude Code
+4. To add a new agent: create the folder, write the SKILL.md (with YAML frontmatter), add a smoke test in `tests/`
 
 ## How to add jurisdiction support
 

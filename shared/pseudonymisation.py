@@ -1,11 +1,18 @@
 """
-pseudonymisation.py — Interface for the PII pseudonymisation gateway.
+pseudonymisation.py — Optional interface for the PII pseudonymisation gateway.
 
-This module defines the interface that agents use to pseudonymise PII before
-any cloud-API call. The actual gateway implementation lives in a separate repo
-(github.com/Wolfgangrush/pseudonymisation-gateway).
+This module defines a Python wrapper around the separate
+``pseudonymisation-gateway`` repository (github.com/Wolfgangrush/pseudonymisation-gateway).
 
-Fail-closed guarantee:
+Important data-flow notice (v0.1):
+    The v0.1 Claude Code SKILL.md agents do NOT invoke this module automatically
+    before cloud LLM calls. Any case documents or prompts loaded into Claude Code
+    (or Gemini) are sent to the cloud AI model with real names, numbers, and
+    figures. If confidentiality requires masking client identifiers, remove or
+    mask them before loading documents (for example, manually via the separate
+    ``pseudonymisation-gateway`` repository as an optional manual step).
+
+Fail-closed guarantee (when invoked directly):
     Without the ``pseudonymisation_gateway`` package installed,
     ``Pseudonymiser.pseudonymise()`` fails closed by raising
     ``PseudonymisationUnavailable`` rather than passing unmasked PII through.

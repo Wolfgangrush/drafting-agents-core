@@ -1,8 +1,14 @@
+---
+name: direct_access_detector
+description: Detects direct-access or public-access client matters and applies elevated disclosure safeguards.
+---
+
 # Direct Access Detector
 
 <!--
   JURISDICTION PLACEHOLDERS — resolved by the firm's config.toml:
   - {{JURISDICTION_DIRECT_ACCESS_RULES}}: e.g. "Public Access scheme (BSB rC123)", "Direct Access (state Bar rules)"
+  - {{JURISDICTION_DIRECT_ACCESS_RULES_PATH}}: path to the jurisdiction's Direct Access rules file
   - {{COUNTRY_LOWER}}: e.g. "uk", "eu", "singapore"
   No other jurisdiction-specific tokens in this skill.
 -->
@@ -31,7 +37,7 @@ When a Direct Access matter is detected:
 
 ## Jurisdiction-Specific Rules
 
-Loaded from `{{JURISDICTION_DIRECT_ACCESS_RULES}}`. Each jurisdiction defines:
+Loaded from `{{JURISDICTION_DIRECT_ACCESS_RULES_PATH}}` (rule reference: `{{JURISDICTION_DIRECT_ACCESS_RULES}}`). Each jurisdiction defines:
 - Whether Direct Access / Public Access is permitted
 - What additional disclosures are required when AI is used
 - Whether client consent must be in writing
@@ -39,4 +45,4 @@ Loaded from `{{JURISDICTION_DIRECT_ACCESS_RULES}}`. Each jurisdiction defines:
 
 ## Storage
 
-Direct Access determinations logged at `~/.ailawfirm_{{COUNTRY_LOWER}}/audit_logs/direct_access_detector/`. Never transmitted.
+Direct Access determinations are logged locally at `~/.ailawfirm_{{COUNTRY_LOWER}}/audit_logs/direct_access_detector/`. In v0.1, prompts and matter details processed through Claude Code (or Gemini) are sent to the AI model, which sees real names, numbers, and figures; remove or mask client identifiers beforehand if confidentiality requires it (e.g., manually via `pseudonymisation-gateway`).

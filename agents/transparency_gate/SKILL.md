@@ -1,3 +1,8 @@
+---
+name: transparency_gate
+description: Enforces client-disclosure and human-in-the-loop confirmation gates before client-facing outputs.
+---
+
 # Transparency Gate
 
 <!--
@@ -56,4 +61,4 @@ Proceeded: true | false
 
 ## Storage
 
-Gate logs at `~/.ailawfirm_{{COUNTRY_LOWER}}/audit_logs/transparency_gate/`. Never transmitted.
+Gate logs are written locally at `~/.ailawfirm_{{COUNTRY_LOWER}}/audit_logs/transparency_gate/`. In v0.1, prompts and draft artifacts processed through Claude Code (or Gemini) are sent to the AI model, which sees real names, numbers, and figures; remove or mask client identifiers beforehand if confidentiality requires it (e.g., manually via `pseudonymisation-gateway`).

@@ -1,12 +1,12 @@
 # Roadmap
 
 ## v0.1 (today)
-- Claude Code native — skills run via the Claude Code skill system
-- 10 canonical agents, generalized for any jurisdiction via `{{JURISDICTION_*}}` placeholders
+- Claude Code native — skills include YAML frontmatter and resolve via `jurisdiction_loader`
+- 11 canonical agents, generalized for any jurisdiction via `{{JURISDICTION_*}}` placeholders
 - Shared Python utilities: compliance_firewall, audit_logger, leak_check, pseudonymisation interface
-- jurisdiction_loader: per-firm config resolver (~50 LOC Python)
+- jurisdiction_loader: per-firm config resolver (`tomllib` + `install_skills` CLI)
 - Used by 6 foreign AI Law Firms (UK · EU · Singapore · Australia · Dubai-DIFC · USA)
-- India firm out of scope (uses wolfgang_rush plugin architecture)
+- India firm out of scope for the skill library (uses wolfgang_rush plugin architecture); note that `declaration_emitter.py` currently ships `IN-SC-Reg43-2026` as its only v0.1 declaration config, with UK/EU/SG/AU/DIFC/USA declaration configs planned for v0.2
 
 ## v0.2 (next 1–2 months)
 - Jurisdictional-corpus loader stabilized

@@ -1,3 +1,8 @@
+---
+name: court_registrar
+description: Looks up configured court hierarchies, appellate chains, subject-matter scope, and procedural rules.
+---
+
 # Court Registrar
 
 <!--

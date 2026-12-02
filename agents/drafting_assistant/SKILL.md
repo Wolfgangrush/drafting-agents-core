@@ -1,3 +1,8 @@
+---
+name: drafting_assistant
+description: Connects to optional jurisdiction-specific drafting plugins with human-in-the-loop confirmation gates.
+---
+
 # Drafting Assistant
 
 <!--
@@ -34,4 +39,4 @@ Every drafting output requires explicit user confirmation before it can be final
 
 ## Storage
 
-Draft versions at `~/.ailawfirm_{{COUNTRY_LOWER}}/matters/<matter_id>/drafts/`. Never transmitted.
+Draft versions are written locally at `~/.ailawfirm_{{COUNTRY_LOWER}}/matters/<matter_id>/drafts/`. In v0.1, this skill runs via Claude Code (or Gemini), so case documents and prompts loaded into the session are sent to the AI model, which sees real names, numbers, and figures. Any `[Placeholder]` labels used in drafting workflows are a drafting aid, not a privacy control; remove or mask client identifiers before loading documents if confidentiality requires it (the separate `pseudonymisation-gateway` repository can be used by hand as an optional manual step).

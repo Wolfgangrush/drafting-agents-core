@@ -1,3 +1,8 @@
+---
+name: compliance_officer
+description: Checks client-facing and public materials against configured bar advertising, confidentiality, and AI compliance rules.
+---
+
 # Compliance Officer
 
 <!--
@@ -48,4 +53,4 @@ Regulator: `{{JURISDICTION_REGULATOR}}`
 
 ## Storage
 
-Compliance check logs at `~/.ailawfirm_{{COUNTRY_LOWER}}/audit_logs/compliance_officer/`. Never transmitted.
+Compliance check logs are written locally at `~/.ailawfirm_{{COUNTRY_LOWER}}/audit_logs/compliance_officer/`. In v0.1, any draft text or case documents loaded into Claude Code (or Gemini) are sent to the AI model, which sees real names, numbers, and figures; remove or mask client identifiers beforehand if confidentiality requires it (e.g., manually via `pseudonymisation-gateway`).

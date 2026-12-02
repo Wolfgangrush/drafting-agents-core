@@ -1,8 +1,14 @@
+---
+name: citation_clerk
+description: Parses, validates, and verifies legal citations with two-source independent checking.
+---
+
 # Citation Clerk
 
 <!--
   JURISDICTION PLACEHOLDERS — resolved by the firm's config.toml:
   - {{JURISDICTION_CITATION_FORMAT}}: e.g. "OSCOLA 4th ed." (UK), "ECLI" (EU), "AGLC" (Australia), "Bluebook" (USA)
+  - {{JURISDICTION_CITATION_RULE}}: applicable professional-conduct rule on citation accuracy
   - {{JURISDICTION_COURT_HIERARCHY}}: path to a JSON map of courts
   - {{JURISDICTION_AI_CASELAW}}: path to AI-generated-citation case law for this jurisdiction
   - {{COUNTRY_LOWER}}: e.g. "uk", "eu", "singapore"
@@ -22,7 +28,7 @@ The Citation Clerk parses citations per the format specified in the firm's confi
 2. **Format check**: Verify the citation is well-formed per `{{JURISDICTION_CITATION_FORMAT}}`
 3. **Court lookup**: Cross-reference the court identifier against `{{JURISDICTION_COURT_HIERARCHY}}`
 4. **2-source verification**: For any AI-generated citation, attempt to locate the case in at least two independent sources
-5. **Flag**: If verification fails, mark as "rC9.1 risk — DO NOT CITE without verification"
+5. **Flag**: If verification fails, mark as "{{JURISDICTION_CITATION_RULE}} risk — DO NOT CITE without verification"
 
 ## AI-Generated Citation Awareness
 
@@ -47,4 +53,4 @@ Warning: <if any — DO NOT CITE / VERIFY BEFORE USE / etc.>
 
 ## Storage
 
-Citation lookup logs at `~/.ailawfirm_{{COUNTRY_LOWER}}/audit_logs/citation_clerk/`. Never transmitted.
+Citation lookup logs are written locally at `~/.ailawfirm_{{COUNTRY_LOWER}}/audit_logs/citation_clerk/`. In v0.1, prompts and case text processed through Claude Code (or Gemini) are sent to the AI model, which sees real names, numbers, and figures; remove or mask client identifiers beforehand if confidentiality requires it (e.g., manually via `pseudonymisation-gateway`).
