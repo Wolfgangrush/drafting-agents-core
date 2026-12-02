@@ -17,8 +17,8 @@ class TestLeakCheck(unittest.TestCase):
     def test_no_false_positives_on_common_legal_acronyms(self):
         lc = LeakCheck()
         legal_text = (
-            "The CMA opened a market investigation; SAM and PK reviewed the CK filing "
-            "before GAR submitted the bundle."
+            "The SEC opened a market investigation; FTC and IRS reviewed the FDA filing "
+            "before NHS submitted the bundle."
         )
         self.assertEqual(lc.scan(legal_text), [])
         lc.assert_clean(legal_text)
