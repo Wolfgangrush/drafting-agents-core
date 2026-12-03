@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 import sys
 import tempfile
 import types
@@ -133,6 +134,7 @@ class TestDeclarationEmitter(unittest.TestCase):
 
             with (
                 mock.patch.object(Path, "home", return_value=home),
+                mock.patch.dict(os.environ, {"HOME": str(home)}),
                 mock.patch("shutil.which", return_value=None),
                 mock.patch.dict(sys.modules, {"docx": None}),
             ):
